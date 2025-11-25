@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. John Doe",
+    "speciality": "Dentist",
+    "pic": "https://static.thenounproject.com/png/1743561-200.png",
+    "degree": "MD in Dental",
+    "about": "Experienced dentist specializing in root canals and cosmetic dentistry.",
+    "experience": 5,
+    "available": true,
+    "fee": 100
+  },
+  {
+    "id": 2,
+    "name": "Dr. Emma Wilson",
+    "speciality": "Cardiologist",
+    "pic": "https://cdn-icons-png.flaticon.com/512/3774/3774299.png",
+    "degree": "MD Cardiology",
+    "about": "Heart specialist with expertise in treating heart failure and arrhythmia.",
+    "experience": 8,
+    "available": false,
+    "fee": 200
+  },
+  {
+    "id": 3,
+    "name": "Dr. Rahul Sharma",
+    "speciality": "Orthopedic",
+    "pic": "https://cdn-icons-png.flaticon.com/512/3774/3774302.png",
+    "degree": "MS Orthopedics",
+    "about": "Specializes in joint replacement surgeries and sports injuries.",
+    "experience": 10,
+    "available": true,
+    "fee": 250
+  },
+  {
+    "id": 4,
+    "name": "Dr. Sophia Miller",
+    "speciality": "Dermatologist",
+    "pic": "https://cdn-icons-png.flaticon.com/512/3774/3774301.png",
+    "degree": "MD Dermatology",
+    "about": "Skin specialist for allergies, acne treatments, and cosmetic procedures.",
+    "experience": 6,
+    "available": true,
+    "fee": 150
+  },
+  {
+    "id": 5,
+    "name": "Dr. Ahmed Khan",
+    "speciality": "Neurologist",
+    "pic": "https://cdn-icons-png.flaticon.com/512/3774/3774315.png",
+    "degree": "DM Neurology",
+    "about": "Expert in treating migraines, epilepsy, and nerve disorders.",
+    "experience": 12,
+    "available": false,
+    "fee": 300
+  }
+]
