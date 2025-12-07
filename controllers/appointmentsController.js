@@ -158,37 +158,86 @@ export const updateAppointmentStatus = async(req,res)=>{
 }
 
 
-export const getUserAppointments = async(req,res)=>{
 
-    try{
-    const {id} = req.params;
+export const getUserAppointments = async (req, res) => {
+    try {
+        const { id } = req.params;
 
-    if(!id){
-        return res.status(404).send({
-            success:false,
-            message:"Please Provide Appointment ID"
-        })
+        if (!id) {
+            return res.status(404).send({
+                success: false,
+                message: "Please provide User ID"
+            });
+        }
+
+        // Check if user exists
+        const user = await userModel.findById(id);
+        if (!user) {
+            return res.status(404).send({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        // Fetch all appointments for this user
+        const appointments = await appointmentModel.find({ userId: id });
+
+        if (appointments.length === 0) {
+            return res.status(200).send({
+                success: true,
+                message: "No appointments found for this user",
+                totalCount: 0,
+                appointments: []
+            });
+        }
+
+        return res.status(200).send({
+            success: true,
+            message: "User Appointments Fetched Successfully",
+            totalCount: appointments.length,
+            appointments
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).send({
+            success: false,
+            message: "Error in Get User Appointments API",
+            error
+        });
     }
-    const user = await userModel.findById(id)
-    if(!user){
+};
+
+
+
+export const cancelAppointment = async(req,res)=>{
+    try{
+       const {id} = req.params;
+
+       if(!id){
         return res.status(404).send({
          success:false,
-         message:"User not found"
+         message:"Please Provide Appointment ID."
         })
-    }
-   const appointment = await appointmentModel.find({userId:user?._id})
-res.status(200).send({
-    success:true,
-    message:"Your Appointment",
-    totalCount:appointment.length,
-    appointment
-})
+       }
+        const appointment = await appointmentModel.findById(id);
+        if(!appointment){
+            return res.status(404).send({
+                success:false,
+                message:"No Appointment ID"
+            })
+        }
+        await appointment.updateOne({$set:{status:'cancel'}})
+
+        res.status(200).send({
+            success:true,
+            message:"Appointment Cancelled Successfully"
+        })
     }catch(error){
-     console.log(error);
-        res.status(500).send({
-            success:false,
-            message:"Error in Create appointment API",
-            error,
-        })
+    console.log(error)
+    res.status(500).send({
+        success:false,
+        message:"Error in cancel appointment API ."
+    })
     }
 }

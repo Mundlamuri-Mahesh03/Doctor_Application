@@ -4,9 +4,9 @@ import doctorModel from './../models/doctorModel.js';
 
 export const addDoctor = async(req,res)=>{
     try{
-        const {name,email,degree,fees,about,gender,phone,address,image,specialty,experience,dob}=req.body;
+        const {name,email,degree,fees,about,gender,phone,address,specialty,experience,password}=req.body;
 
-        if(!name || !email||!degree||!fees||!about||!gender||!phone||!address||!specialty||!experience||!dob){
+        if(!name || !email||!degree||!fees||!about||!gender||!phone||!address||!specialty||!experience|| !password){
             return res.status(400).send({
                 success:false,
                 message:"Please provide all fields",
@@ -14,8 +14,7 @@ export const addDoctor = async(req,res)=>{
             })
         }
 
-        const photoBase64 = req.file && req.file.buffer.toString('base64')
-        const doctorData = {name,email,degree,fees,about,gender,phone,address,image:photoBase64,specialty,experience,dob}
+        const doctorData = {name,email,degree,fees,about,gender,phone,address,specialty,experience,password}
         const doctor = new doctorModel(doctorData)
        await doctor.save()
 
@@ -149,38 +148,44 @@ export const deleteDoctor = async(req,res)=>{
 
 
 
-export const updateAvailableStatus = async(req,res)=>{
-    try{
-        const {id} = req.params;
-        if(!id){
-            return res.status(404).send({
-                success:false,
-                message:"Please add doctor id"
-            })
-        }
-        const {availableStatus:boolean} = req.body;
 
-        if(!availableStatus){
-            return  res.status(404).send({
-                success:false,
-                message:"Please provide available status"
-            })
-        }
 
-        const doctor = await doctorModel.findByIdAndUpdate(id,{$set:{available:availableStatus}},{returnOriginal:false})
-
-        res.status(200).send({
-            success:true,
-            message:"Doctor status has been updated",
-        })
-
+export const updateAvailableStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!id) {
+      return res.status(404).send({
+        success: false,
+        message: "Please add doctor id",
+      });
     }
-    catch(error){
-        console.log(error)
-        res.status(500).send({
-            success:false,
-            message:"Failed to update the Doctor API",
-            error
-        })
+
+    const { availableStatus } = req.body;
+
+    if (availableStatus === undefined) {
+      return res.status(404).send({
+        success: false,
+        message: "Please provide available status",
+      });
     }
-}
+
+    const doctor = await doctorModel.findByIdAndUpdate(
+      id,
+      { $set: { available: availableStatus } },
+      { new: true }
+    );
+
+    return res.status(200).send({
+      success: true,
+      message: "Doctor status has been updated",
+      data: doctor,
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({
+      success: false,
+      message: "Failed to update the Doctor API",
+      error,
+    });
+  }
+};

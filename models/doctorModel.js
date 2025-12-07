@@ -9,7 +9,6 @@ const doctorSchema = new mongoose.Schema({
     fees:{type:Number,required:[true,"fees is required"]},
     password:{type:String,required:[true,"password is required"]},
     email: {type:String,required:[true,"Email is required"],unique:true},
-    image:{type:String},
     phone:{type:String},
     address:{type:String},
     dob:{type:String},
